@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import {
   Code2,
@@ -47,10 +47,12 @@ const skills = [
   }
 ];
 
+
 const projects = [
   {
     number: "01",
     name: "Sweety",
+    image: "/project-images/sweety.png",
     subtitle: "Blood Glucose Tracking Application",
     description:
       "A full-stack application for managing blood glucose readings, secure user accounts and insightful health reports.",
@@ -69,6 +71,7 @@ const projects = [
   {
     number: "02",
     name: "TiffinDesk",
+    image: "/project-images/tiffindesk.png",
     subtitle: "Restaurant Management Application",
     description:
       "A restaurant management application that brings menu management, order workflows and dashboard statistics together.",
@@ -87,6 +90,7 @@ const projects = [
   {
     number: "03",
     name: "Cross-Platform Mobile App",
+    image: "/project-images/mobile-app.png",
     subtitle: "Android & iOS Application Development",
     description:
       "Cross-platform mobile application development experience focused on reusable interfaces, API integration and Firebase services.",
@@ -115,6 +119,48 @@ const experience = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+  const section = document.querySelector(".about-section");
+
+  if (!section) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        section.classList.add("about-visible");
+
+        const counters = section.querySelectorAll("[data-count]");
+
+        counters.forEach((counter) => {
+          const target = Number(counter.dataset.count);
+          let current = 0;
+
+          const duration = 1200;
+          const steps = 40;
+          const increment = target / steps;
+
+          const timer = setInterval(() => {
+            current += increment;
+
+            if (current >= target) {
+              counter.textContent = `${target}${counter.dataset.suffix || ""}`;
+              clearInterval(timer);
+            } else {
+              counter.textContent = `${Math.floor(current)}${counter.dataset.suffix || ""}`;
+            }
+          }, duration / steps);
+        });
+
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.25 }
+  );
+
+  observer.observe(section);
+
+  return () => observer.disconnect();
+}, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -249,54 +295,99 @@ function App() {
         </section>
 
         <section className="section-container about-section" id="about">
-          <div className="section-heading">
-            <p className="eyebrow"><Sparkles size={15} /> GET TO KNOW ME</p>
-            <h2>A little about <span className="gradient-text">my journey.</span></h2>
-            <p>Curiosity, continuous learning and building meaningful software.</p>
-          </div>
+  <div className="section-heading">
+    <p className="eyebrow">
+      <Sparkles size={15} /> GET TO KNOW ME
+    </p>
 
-          <div className="about-grid">
-            <div className="about-copy">
-              <h3>From ideas to <span className="text-accent">working applications.</span></h3>
-              <p>
-                I'm a Full Stack Developer with professional experience at
-                Onruyl Private Limited, where I worked on web and mobile
-                application development.
-              </p>
-              <p>
-                My experience includes building reusable React interfaces,
-                integrating REST APIs, developing backend functionality and
-                working with relational databases. I have also contributed to
-                React Native application development for Android and iOS.
-              </p>
-              <p>
-                I enjoy understanding how different parts of an application
-                work together and creating reliable, responsive experiences
-                for users.
-              </p>
-              <a className="text-link" href="#contact">Let's connect <ArrowUpRight size={17} /></a>
-            </div>
+    <h2 className="career-title">
+      A little about <span className="gradient-text">my journey.</span>
+    </h2>
 
-            <div className="about-stats">
-              <div className="stat-card">
-                <span className="stat-number">6+</span>
-                <span className="stat-label">Months professional experience</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-number">02</span>
-                <span className="stat-label">Live full-stack projects</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-number">03</span>
-                <span className="stat-label">Featured development projects</span>
-              </div>
-              <div className="stat-card">
-                <span className="stat-number">Web +</span>
-                <span className="stat-label">Cross-platform mobile development</span>
-              </div>
-            </div>
+    <p>
+      Curiosity, continuous learning and building meaningful software.
+    </p>
+  </div>
+
+  <div className="about-grid journey-grid">
+    {/* LEFT SIDE — DEVELOPER JOURNEY */}
+    <div className="journey-content">
+      <span className="journey-label">01 — INTRODUCTION</span>
+
+      <h3>
+        Turning ideas into <span className="text-accent">real experiences.</span>
+      </h3>
+
+      <div className="journey-timeline">
+        <article className="journey-step">
+          <span className="journey-step-number">01</span>
+          <div>
+            <h4>Frontend development</h4>
+            <p>Building responsive and reusable interfaces with React.</p>
           </div>
-        </section>
+        </article>
+
+        <article className="journey-step">
+          <span className="journey-step-number">02</span>
+          <div>
+            <h4>Full-stack development</h4>
+            <p>
+              Connecting REST APIs, backend functionality and relational
+              databases.
+            </p>
+          </div>
+        </article>
+
+        <article className="journey-step">
+          <span className="journey-step-number">03</span>
+          <div>
+            <h4>Mobile application development</h4>
+            <p>
+              Working with React Native to build Android and iOS experiences.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <a className="text-link journey-connect" href="#contact">
+        Let's connect <ArrowUpRight size={17} />
+      </a>
+    </div>
+
+    {/* RIGHT SIDE — ACHIEVEMENT CARDS */}
+    <div className="about-stats journey-stats">
+      <div className="stat-card journey-stat-card">
+        <span className="stat-number">
+          <span data-count="6">0</span>+
+        </span>
+        <strong>Months</strong>
+        <span className="stat-label">Professional experience</span>
+      </div>
+
+      <div className="stat-card journey-stat-card">
+        <span className="stat-number">
+          <span data-count="2">0</span>
+        </span>
+        <strong>Live projects</strong>
+        <span className="stat-label">Full-stack applications</span>
+      </div>
+
+      <div className="stat-card journey-stat-card">
+        <span className="stat-number">
+          <span data-count="3">0</span>
+        </span>
+        <strong>Projects</strong>
+        <span className="stat-label">Featured development work</span>
+      </div>
+
+      <div className="stat-card journey-stat-card web-mobile-card">
+        <span className="stat-number">Web +</span>
+        <strong>Mobile</strong>
+        <span className="stat-label">Cross-platform experience</span>
+      </div>
+    </div>
+  </div>
+</section>
 
         <section className="skills-section" id="skills">
           <div className="section-container">
@@ -306,70 +397,184 @@ function App() {
               <p>Tools and technologies I've used across my development work.</p>
             </div>
 
-            <div className="skills-grid">
-              {skills.map((group) => {
-                const Icon = group.icon;
-                return (
-                  <article className="skill-card" key={group.title}>
-                    <div className="skill-icon"><Icon size={23} /></div>
-                    <h3>{group.title}</h3>
-                    <div className="skill-tags">
-                      {group.items.map((item) => <span key={item}>{item}</span>)}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+<div className="tech-marquee">
+
+  {/* ROW 1 - Frontend + Deployment */}
+  <div className="tech-track track-left">
+
+    <div className="tech-group">
+      <img src="/tech-stack/html.png" alt="HTML5" />
+      <img src="/tech-stack/css.png" alt="CSS3" />
+      <img src="/tech-stack/react.png" alt="React" />
+      <img src="/tech-stack/render.png" alt="Render" />
+      <img src="/tech-stack/vercel.png" alt="Vercel" />
+      <img src="/tech-stack/git.png" alt="Git" />
+    </div>
+
+    <div className="tech-group" aria-hidden="true">
+      <img src="/tech-stack/html.png" alt="" />
+      <img src="/tech-stack/css.png" alt="" />
+      <img src="/tech-stack/react.png" alt="" />
+      <img src="/tech-stack/render.png" alt="" />
+      <img src="/tech-stack/vercel.png" alt="" />
+      <img src="/tech-stack/git.png" alt="" />
+    </div>
+
+  </div>
+
+  {/* ROW 2 - Backend + Database */}
+  <div className="tech-track track-right">
+
+    <div className="tech-group">
+      <img src="/tech-stack/jira.png" alt="Jira" />
+      <img src="/tech-stack/postman.png" alt="Postman" />
+      <img src="/tech-stack/mongodb.png" alt="MongoDB" />
+      <img src="/tech-stack/postgresql.png" alt="PostgreSQL" />
+      <img src="/tech-stack/python.png" alt="Python" />
+      <img src="/tech-stack/nodejs.png" alt="Node.js" />
+    </div>
+
+    <div className="tech-group" aria-hidden="true">
+      <img src="/tech-stack/jira.png" alt="" />
+      <img src="/tech-stack/postman.png" alt="" />
+      <img src="/tech-stack/mongodb.png" alt="" />
+      <img src="/tech-stack/postgresql.png" alt="" />
+      <img src="/tech-stack/python.png" alt="" />
+      <img src="/tech-stack/nodejs.png" alt="" />
+    </div>
+
+  </div>
+
+</div>
+
           </div>
         </section>
 
-        <section className="section-container experience-section" id="experience">
-          <div className="section-heading">
-            <p className="eyebrow"><BriefcaseBusiness size={15} /> PROFESSIONAL JOURNEY</p>
-            <h2>Experience that <span className="gradient-text">shaped me.</span></h2>
-            <p>My professional development experience.</p>
-          </div>
+        
+<section className="career-section" id="experience">
+  <div className="section-container">
 
-          <article className="experience-card">
-            <div className="experience-marker"><BriefcaseBusiness size={22} /></div>
-            <div className="experience-main">
-              <div className="experience-top">
-                <div>
-                  <h3>Software Developer</h3>
-                  <p className="company-name">Onruyl Private Limited</p>
-                </div>
-                <span className="experience-date">March 2026 – September 2026</span>
-              </div>
-              <p className="experience-summary">
-                Full Stack & Mobile Application Development
-              </p>
-              <ul className="experience-list">
-                {experience.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <div className="skill-tags">
-                {["React.js", "React Native", "Node.js", "Express.js", "Python", "FastAPI", "PostgreSQL", "Firebase"].map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-              </div>
-            </div>
-          </article>
+    <div className="section-heading">
+      <p className="eyebrow">
+        <BriefcaseBusiness size={15} /> MY PROFESSIONAL JOURNEY
+      </p>
+      <h2 className="career-title">
+  Experience & <span className="gradient-text">Education.</span>
+</h2>
+      <p>A journey of learning, building and growing as a developer.</p>
+    </div>
 
-          <article className="education-card">
-            <div className="education-icon"><GraduationCap size={23} /></div>
-            <div>
-              <p className="eyebrow">EDUCATION</p>
-              <h3>Bachelor of Technology – Artificial Intelligence and Data Science</h3>
-              <p>Mepco Schlenk Engineering College, Sivakasi</p>
-              <span className="education-meta">Graduation: 2026 <span>·</span> CGPA: 7.4/10</span>
-            </div>
-          </article>
-        </section>
+    {/* PROFESSIONAL EXPERIENCE SPOTLIGHT */}
+    <article className="experience-spotlight">
+
+      <div className="experience-spotlight-top">
+        <div className="experience-company-icon">
+          <BriefcaseBusiness size={28} />
+        </div>
+
+        <div className="experience-company-details">
+          <span className="career-label">PROFESSIONAL EXPERIENCE</span>
+          <h3>Software Developer</h3>
+          <p>Onruyl Private Limited</p>
+        </div>
+
+        <span className="career-period">
+          March 2026 – September 2026
+        </span>
+      </div>
+
+      <div className="experience-divider" />
+
+      <h4>Full Stack & Mobile Application Development</h4>
+
+      <div className="achievement-grid">
+        <div className="achievement-item">
+          <span className="achievement-number">01</span>
+          <p>Developed responsive web application features using React, JavaScript and TypeScript.</p>
+        </div>
+
+        <div className="achievement-item">
+          <span className="achievement-number">02</span>
+          <p>Created reusable components and implemented React Hooks and state management.</p>
+        </div>
+
+        <div className="achievement-item">
+          <span className="achievement-number">03</span>
+          <p>Built backend services and REST APIs using Node.js, Express.js and Python FastAPI.</p>
+        </div>
+
+        <div className="achievement-item">
+          <span className="achievement-number">04</span>
+          <p>Worked with PostgreSQL, SQL, authentication, API validation and CRUD operations.</p>
+        </div>
+
+        <div className="achievement-item">
+          <span className="achievement-number">05</span>
+          <p>Developed cross-platform mobile features using React Native for Android and iOS.</p>
+        </div>
+
+        <div className="achievement-item">
+          <span className="achievement-number">06</span>
+          <p>Integrated Firebase Authentication, OTP verification and push notifications.</p>
+        </div>
+      </div>
+
+      <div className="experience-divider" />
+
+      <div className="experience-tech">
+        <span>TECHNOLOGIES USED</span>
+        <div className="skill-tags">
+          {["React.js", "React Native", "Node.js", "Express.js", "Python", "FastAPI", "PostgreSQL", "Firebase"].map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+      </div>
+
+    </article>
+
+    {/* EDUCATION SPOTLIGHT */}
+    <article className="education-spotlight">
+
+      <div className="education-main">
+        <div className="education-icon-large">
+          <GraduationCap size={32} />
+        </div>
+
+        <div className="education-details">
+          <span className="career-label">EDUCATION</span>
+          <h3>Bachelor of Technology</h3>
+          <h4>Artificial Intelligence and Data Science</h4>
+          <p>Mepco Schlenk Engineering College, Sivakasi</p>
+        </div>
+      </div>
+
+      <div className="education-divider" />
+
+      <div className="education-highlights">
+        <div className="education-highlight">
+          <span>GRADUATION</span>
+          <strong>2026</strong>
+        </div>
+
+        <div className="education-highlight cgpa-highlight">
+          <span>CGPA</span>
+          <strong>7.4<span>/10</span></strong>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+</section>
+
 
         <section className="projects-section" id="projects">
           <div className="section-container">
             <div className="section-heading">
               <p className="eyebrow"><Globe size={15} /> SELECTED WORK</p>
-              <h2>Projects I've <span className="gradient-text">brought to life.</span></h2>
+              <h2 className="career-title">
+  Projects I've <span className="gradient-text">brought to life.</span>
+</h2>
               <p>Practical applications built through hands-on development.</p>
             </div>
 
@@ -378,7 +583,11 @@ function App() {
                 <article className={`project-card ${project.style}`} key={project.number}>
                   <div className="project-visual">
                     <span className="project-number">{project.number} / PROJECT</span>
-                    <div className="project-monogram">{project.icon}</div>
+                    <img
+  src={project.image}
+  alt={project.name}
+  className="project-preview-image"
+/>
                     <div className="project-visual-caption">{project.name}</div>
                   </div>
                   <div className="project-content">
